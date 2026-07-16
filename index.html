@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psychology Subject Interview — Crash Course</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap');
+
+  :root {
+    --paper: #f4efe6;
+    --paper-dim: #ece5d8;
+    --ink: #2b2420;
+    --ink-soft: #5c5248;
+    --rust: #b8511f;
+    --rust-dim: #d97a44;
+    --olive: #4a5d3a;
+    --gold: #b8912f;
+    --line: #d8cdb8;
+    --card: #fffcf5;
+  }
+
+  [data-theme="dark"] {
+    --paper: #1c1815;
+    --paper-dim: #14100e;
+    --ink: #ece5d8;
+    --ink-soft: #b3a996;
+    --rust: #e0895a;
+    --rust-dim: #b8511f;
+    --olive: #8faa78;
+    --gold: #d9b45c;
+    --line: #3a332b;
+    --card: #241f1a;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    transition: background 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+  }
+
+  .wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 80px; }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 3px solid var(--ink);
+    padding-bottom: 16px;
+    margin-bottom: 8px;
+  }
+
+  .title-block h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 2rem;
+    margin: 0 0 4px;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  .title-block .sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--rust);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .toggle-btn {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .banner {
+    background: var(--rust);
+    color: var(--card);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    padding: 10px 16px;
+    border-radius: 4px;
+    margin: 16px 0 20px;
+    line-height: 1.5;
+  }
+  .banner b { font-weight: 600; }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+  nav button {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    color: var(--ink-soft);
+    padding: 8px 13px;
+    border-radius: 6px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  nav button:hover { border-color: var(--rust); color: var(--rust); }
+  nav button.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .panel { display: none; animation: fadeIn 0.25s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .panel h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--rust);
+    border-bottom: 2px solid var(--line);
+    padding-bottom: 8px;
+    margin: 0 0 18px;
+  }
+
+  .block {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--olive);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+  }
+  .block h3 {
+    font-size: 0.95rem;
+    margin: 0 0 8px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .block h3 .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-right: 8px;
+    letter-spacing: 0.05em;
+  }
+  .block ul { margin: 0; padding-left: 20px; }
+  .block li { margin-bottom: 5px; font-size: 0.9rem; line-height: 1.5; color: var(--ink-soft); }
+  .block li b, .block li strong { color: var(--ink); font-weight: 600; }
+  .block p { font-size: 0.9rem; line-height: 1.5; color: var(--ink-soft); margin: 4px 0; }
+
+  .keyword {
+    display: inline-block;
+    background: var(--paper-dim);
+    color: var(--rust);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin: 0 2px;
+  }
+
+  footer {
+    text-align: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    margin-top: 30px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 600px) {
+    .title-block h1 { font-size: 1.5rem; }
+    nav button { font-size: 0.72rem; padding: 7px 10px; }
+  }
+</style>
+</head>
+<body data-theme="light">
+<div class="wrap">
+
+  <header>
+    <div class="title-block">
+      <h1>Subject Interview<br>Crash Course</h1>
+      <div class="sub">3-Yr Psychology UG · Broad Recall Sheet</div>
+    </div>
+    <button class="toggle-btn" onclick="toggleTheme()" id="themeBtn">Dark Mode</button>
+  </header>
+
+  <div class="banner">
+    <b>Interview strategy:</b> They're checking breadth, not depth. Name the concept + one keyword/theorist confidently. If they push deeper, pivot to your MRF internship experience where you can.
+  </div>
+
+  <nav id="tabNav"></nav>
+
+  <div id="panels"></div>
+
+  <footer>Built for Aishvarya's interview prep · good luck :)</footer>
+</div>
+
+<script>
+const data = [
+  {
+    id: "fundamentals",
+    label: "Fundamentals",
+    title: "Fundamental Concepts of Psychology",
+    blocks: [
+      {
+        h: "Schools of Thought", tag: "Q: name & founder",
+        items: [
+          "<b>Structuralism</b> — Wundt, Titchener. Broke down mind into basic elements via introspection.",
+          "<b>Functionalism</b> — William James. Focused on purpose/function of mental processes.",
+          "<b>Behaviorism</b> — Watson, Skinner. Only observable behavior matters, not internal states.",
+          "<b>Psychoanalysis</b> — Freud. Unconscious drives shape behavior.",
+          "<b>Humanism</b> — Rogers, Maslow. Free will, self-actualization, growth.",
+          "<b>Cognitive</b> — Neisser. Mental processes: memory, perception, problem-solving.",
+          "<b>Biological/Neuroscience</b> — brain, genes, neurochemistry as basis of behavior."
+        ]
+      },
+      {
+        h: "Biological Basis of Behavior", tag: "Q: brain structures",
+        items: [
+          "<b>Neuron</b> — dendrites (receive) → cell body → axon → terminal buttons (transmit) via synapse.",
+          "<b>Neurotransmitters</b> — Dopamine (reward/movement), Serotonin (mood), GABA (inhibition/calm), Acetylcholine (memory/muscle).",
+          "<b>Lobes</b> — Frontal (decision-making, personality), Parietal (sensory integration), Temporal (hearing, memory), Occipital (vision).",
+          "<b>Limbic system</b> — Amygdala (fear/emotion), Hippocampus (memory formation)."
+        ]
+      },
+      {
+        h: "Learning", tag: "Q: classical vs operant",
+        items: [
+          "<b>Classical conditioning</b> — Pavlov. Neutral stimulus + unconditioned stimulus → conditioned response (dog/bell/salivation).",
+          "<b>Operant conditioning</b> — Skinner. Behavior shaped by consequences: reinforcement (increase behavior) vs punishment (decrease behavior); positive (add) vs negative (remove).",
+          "<b>Observational learning</b> — Bandura's Bobo Doll experiment. Learning through watching/imitating models."
+        ]
+      },
+      {
+        h: "Memory", tag: "Q: STM vs LTM",
+        items: [
+          "<b>Three stages</b> — Encoding → Storage → Retrieval.",
+          "<b>STM vs LTM</b> — Short-term is limited capacity/duration (~7 items, ~20-30 sec); Long-term is relatively permanent.",
+          "<b>Forgetting curve</b> — Ebbinghaus; memory decays rapidly at first, then levels off.",
+          "<b>Types of LTM</b> — Explicit (declarative: facts/events) vs Implicit (procedural: skills)."
+        ]
+      },
+      {
+        h: "Motivation & Emotion", tag: "Q: Maslow's hierarchy",
+        items: [
+          "<b>Maslow's Hierarchy</b> — Physiological → Safety → Love/Belonging → Esteem → Self-actualization.",
+          "<b>James-Lange theory</b> — physiological arousal happens first, emotion follows (we feel afraid because we tremble).",
+          "<b>Cannon-Bard theory</b> — arousal and emotion happen simultaneously, independently.",
+          "<b>Schachter-Singer (two-factor)</b> — emotion = physiological arousal + cognitive label/interpretation."
+        ]
+      }
+    ]
+  },
+  {
+    id: "essentials",
+    label: "Essentials",
+    title: "Essentials of Psychology (Individual Differences & Methods)",
+    blocks: [
+      {
+        h: "Intelligence", tag: "Q: theories of intelligence",
+        items: [
+          "<b>Spearman's g factor</b> — one general underlying intelligence factor.",
+          "<b>Gardner's Multiple Intelligences</b> — 8 types incl. linguistic, logical-mathematical, spatial, musical, interpersonal, intrapersonal.",
+          "<b>Sternberg's Triarchic Theory</b> — analytical, creative, and practical intelligence.",
+          "<b>IQ</b> — Intelligence Quotient; average = 100; standardized testing (Stanford-Binet, Wechsler scales)."
+        ]
+      },
+      {
+        h: "Personality", tag: "Q: Freud / Big Five",
+        items: [
+          "<b>Freud's structural model</b> — Id (instinct, pleasure principle), Ego (reality principle, mediator), Superego (morals, conscience).",
+          "<b>Defense mechanisms</b> — repression, denial, projection, rationalization, displacement, sublimation.",
+          "<b>Big Five (OCEAN)</b> — Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism.",
+          "<b>Type A/B personality</b> — Type A: competitive, urgent, stress-prone; Type B: relaxed, easy-going."
+        ]
+      },
+      {
+        h: "Research Methods & Statistics", tag: "Q: reliability/validity (you know this)",
+        items: [
+          "<b>Variables</b> — Independent (manipulated) vs Dependent (measured outcome).",
+          "<b>Qualitative vs Quantitative</b> — words/themes/depth vs numbers/patterns/breadth.",
+          "<b>Correlation ≠ Causation</b> — a relationship between variables doesn't mean one causes the other.",
+          "<b>Central tendency</b> — mean, median, mode; <b>normal distribution</b> — bell curve, symmetry around the mean."
+        ]
+      }
+    ]
+  },
+  {
+    id: "child",
+    label: "Child Dev.",
+    title: "Child Development",
+    blocks: [
+      {
+        h: "Piaget's Cognitive Development", tag: "you've got this one",
+        items: [
+          "<b>Sensorimotor</b> (0-2 yrs) — object permanence.",
+          "<b>Preoperational</b> (2-7 yrs) — egocentrism, symbolic thinking, lacks conservation.",
+          "<b>Concrete Operational</b> (7-11 yrs) — logical thinking about concrete objects, conservation.",
+          "<b>Formal Operational</b> (11+ yrs) — abstract, hypothetical reasoning."
+        ]
+      },
+      {
+        h: "Erikson's Psychosocial Stages (Childhood)", tag: "Q: name early stages",
+        items: [
+          "<b>Trust vs Mistrust</b> (0-1 yr) — caregiver reliability builds basic trust.",
+          "<b>Autonomy vs Shame/Doubt</b> (1-3 yrs) — independence, toilet training era.",
+          "<b>Initiative vs Guilt</b> (3-6 yrs) — taking initiative in play/tasks.",
+          "<b>Industry vs Inferiority</b> (6-12 yrs) — competence through school/skills."
+        ]
+      },
+      {
+        h: "Attachment Theory", tag: "Q: Ainsworth's Strange Situation",
+        items: [
+          "<b>Bowlby</b> — attachment is an evolutionary survival mechanism; internal working models.",
+          "<b>Ainsworth's Strange Situation</b> — classified attachment styles by observing infant reactions to separation/reunion with caregiver.",
+          "<b>Styles</b> — Secure, Anxious-Avoidant, Anxious-Resistant/Ambivalent, Disorganized."
+        ]
+      },
+      {
+        h: "Vygotsky", tag: "Q: ZPD",
+        items: [
+          "<b>Zone of Proximal Development (ZPD)</b> — gap between what a child can do alone vs with guidance.",
+          "<b>Scaffolding</b> — temporary support from a more knowledgeable other, gradually withdrawn.",
+          "Emphasized social/cultural context in learning, unlike Piaget's more solo-discovery model."
+        ]
+      }
+    ]
+  },
+  {
+    id: "adolescence",
+    label: "Adolescence/Adult",
+    title: "Psychology of Adolescence & Adulthood",
+    blocks: [
+      {
+        h: "Erikson — Adolescence Through Late Adulthood", tag: "Q: identity crisis stage",
+        items: [
+          "<b>Identity vs Role Confusion</b> (adolescence) — exploring 'who am I'; forming personal identity.",
+          "<b>Intimacy vs Isolation</b> (young adulthood) — forming close, committed relationships.",
+          "<b>Generativity vs Stagnation</b> (middle adulthood) — contributing to society/next generation vs feeling stuck.",
+          "<b>Integrity vs Despair</b> (late adulthood) — reflecting on life with sense of fulfillment vs regret."
+        ]
+      },
+      {
+        h: "Marcia's Identity Statuses", tag: "Q: adolescent identity",
+        items: [
+          "<b>Diffusion</b> — no exploration, no commitment.",
+          "<b>Foreclosure</b> — commitment without exploration (often adopting parents' values).",
+          "<b>Moratorium</b> — actively exploring, no commitment yet.",
+          "<b>Achievement</b> — explored and committed to an identity."
+        ]
+      },
+      {
+        h: "Adulthood & Aging", tag: "Q: Kübler-Ross stages",
+        items: [
+          "<b>Midlife crisis</b> — period of reassessment/reevaluation, typically 40s-50s.",
+          "<b>Kübler-Ross — 5 stages of grief/dying</b> — Denial, Anger, Bargaining, Depression, Acceptance.",
+          "Physical & cognitive changes in late adulthood; concepts like successful aging, disengagement theory vs activity theory."
+        ]
+      }
+    ]
+  },
+  {
+    id: "iop",
+    label: "I/O Psych",
+    title: "Industrial & Organizational Psychology",
+    blocks: [
+      {
+        h: "Motivation at Work", tag: "Q: Herzberg's two-factor theory",
+        items: [
+          "<b>Herzberg's Two-Factor Theory</b> — Hygiene factors (salary, conditions — prevent dissatisfaction) vs Motivators (achievement, recognition — drive satisfaction).",
+          "<b>McGregor's Theory X/Y</b> — Theory X: workers are inherently lazy, need control; Theory Y: workers are self-motivated, seek responsibility.",
+          "Maslow's hierarchy also applies here — often linked to workplace motivation."
+        ]
+      },
+      {
+        h: "Leadership Styles", tag: "Q: types of leadership",
+        items: [
+          "<b>Autocratic</b> — leader makes decisions unilaterally.",
+          "<b>Democratic</b> — decisions made with team input.",
+          "<b>Laissez-faire</b> — hands-off, team has autonomy.",
+          "<b>Transformational vs Transactional</b> — inspiring vision & change vs reward-based, task-focused management."
+        ]
+      },
+      {
+        h: "Organizational Behavior", tag: "Q: job satisfaction",
+        items: [
+          "<b>Job satisfaction</b> — linked to productivity, retention, engagement.",
+          "<b>Recruitment & selection</b> — job analysis, interviews, psychometric testing.",
+          "<b>Group dynamics at work</b> — team roles, cohesion, conflict resolution."
+        ]
+      }
+    ]
+  },
+  {
+    id: "counselling",
+    label: "Counselling",
+    title: "Counselling Theory & Practice",
+    blocks: [
+      {
+        h: "Major Therapeutic Approaches", tag: "Q: your specialization — know this cold",
+        items: [
+          "<b>Person-Centered (Rogers)</b> — core conditions: empathy, unconditional positive regard, congruence (genuineness). Client-led, non-directive.",
+          "<b>Psychodynamic</b> — unconscious conflict, defense mechanisms, transference (client projects feelings onto therapist).",
+          "<b>CBT</b> — Beck's cognitive triad (negative views of self/world/future); Ellis's REBT — ABC model (Activating event → Belief → Consequence); challenges cognitive distortions.",
+          "<b>Existential (Frankl)</b> — meaning-making, freedom, responsibility, mortality.",
+          "<b>Gestalt (Perls)</b> — here-and-now focus, awareness, unfinished business from the past."
+        ]
+      },
+      {
+        h: "Core Counselling Skills", tag: "Q: what makes a good counsellor",
+        items: [
+          "Active listening, reflecting, paraphrasing, open-ended questioning.",
+          "Rapport building, non-verbal attentiveness, genuineness.",
+          "Non-judgmental stance, holding space without rushing to 'fix'."
+        ]
+      },
+      {
+        h: "Ethics", tag: "Q: limits of confidentiality",
+        items: [
+          "<b>Confidentiality</b> — cornerstone of trust, but has limits.",
+          "<b>Limits</b> — risk of harm to self or others, abuse disclosure, legal mandate.",
+          "<b>Informed consent</b> — client understands the nature, goals, and boundaries of therapy before starting.",
+          "<b>Dual relationships</b> — avoiding conflicts of interest (e.g., counselling a friend/relative)."
+        ]
+      },
+      {
+        h: "Stages of Counselling", tag: "Q: process/structure",
+        items: [
+          "<b>Initial stage</b> — building rapport, intake, establishing goals.",
+          "<b>Working stage</b> — exploring issues, applying techniques, tracking progress.",
+          "<b>Termination stage</b> — consolidating gains, planning for closure/relapse prevention."
+        ]
+      }
+    ]
+  },
+  {
+    id: "social",
+    label: "Social Psych",
+    title: "Social Psychology",
+    blocks: [
+      {
+        h: "Attribution & Perception", tag: "Q: fundamental attribution error",
+        items: [
+          "<b>Fundamental Attribution Error</b> — overestimating personality/dispositional causes, underestimating situational causes for others' behavior.",
+          "<b>Actor-Observer Bias</b> — attributing our own behavior to situation, others' behavior to disposition."
+        ]
+      },
+      {
+        h: "Conformity & Obedience", tag: "you know Milgram already",
+        items: [
+          "<b>Asch's conformity experiment</b> — participants conformed to obviously wrong group answers on line-length judgments due to social pressure.",
+          "<b>Milgram's obedience experiment</b> — participants administered (fake) severe shocks under authority pressure; shows obedience can override personal morals."
+        ]
+      },
+      {
+        h: "Group Behavior", tag: "Q: groupthink / bystander effect",
+        items: [
+          "<b>Groupthink</b> — desire for harmony overrides realistic appraisal of alternatives in group decisions.",
+          "<b>Social loafing</b> — individuals exert less effort in a group than alone.",
+          "<b>Deindividuation</b> — loss of self-awareness/responsibility in a group/crowd.",
+          "<b>Bystander effect</b> — Darley & Latané; likelihood of helping decreases as number of bystanders increases (diffusion of responsibility)."
+        ]
+      },
+      {
+        h: "Attitudes & Persuasion", tag: "Q: cognitive dissonance",
+        items: [
+          "<b>Cognitive Dissonance (Festinger)</b> — discomfort from holding conflicting beliefs/behaviors, motivates attitude change.",
+          "<b>Elaboration Likelihood Model</b> — central route (thoughtful, logical persuasion) vs peripheral route (superficial cues like attractiveness, emotion)."
+        ]
+      }
+    ]
+  },
+  {
+    id: "diversity",
+    label: "Across Groups",
+    title: "Counselling Across Groups",
+    blocks: [
+      {
+        h: "Multicultural Counselling Competence", tag: "Q: why does culture matter in therapy",
+        items: [
+          "Awareness of one's own cultural biases and assumptions as a counsellor.",
+          "Understanding client's worldview shaped by culture, religion, socioeconomic background.",
+          "Adapting techniques — e.g., some cultures favor family-involved decision-making over individual autonomy."
+        ]
+      },
+      {
+        h: "Working with Diverse Populations", tag: "Q: gender, age, disability, LGBTQ+",
+        items: [
+          "<b>Gender-sensitive counselling</b> — awareness of differing socialization, expectations, and stressors.",
+          "<b>LGBTQ+ affirmative counselling</b> — creating safe, non-judgmental space; awareness of minority stress.",
+          "<b>Disability</b> — accessibility, avoiding paternalism, respecting autonomy.",
+          "<b>Age groups</b> — child vs adolescent vs geriatric counselling require different approaches/language/pacing."
+        ]
+      },
+      {
+        h: "Family & Group Counselling", tag: "Q: systems approach",
+        items: [
+          "<b>Family systems approach</b> — treats the family as an interconnected unit, not just the individual.",
+          "<b>Group counselling</b> — leverages peer support, shared experience; therapist manages group dynamics.",
+          "<b>Crisis/trauma-informed care</b> — safety first, avoiding re-traumatization, pacing disclosure."
+        ]
+      }
+    ]
+  }
+];
+
+const nav = document.getElementById('tabNav');
+const panels = document.getElementById('panels');
+
+data.forEach((section, i) => {
+  const btn = document.createElement('button');
+  btn.textContent = section.label;
+  btn.className = i === 0 ? 'active' : '';
+  btn.onclick = () => switchTab(section.id);
+  btn.id = 'nav-' + section.id;
+  nav.appendChild(btn);
+
+  const panel = document.createElement('div');
+  panel.className = 'panel' + (i === 0 ? ' active' : '');
+  panel.id = 'panel-' + section.id;
+
+  let html = `<h2>${section.title}</h2>`;
+  section.blocks.forEach(b => {
+    html += `<div class="block"><h3><span class="tag">${b.tag}</span>${b.h}</h3><ul>`;
+    b.items.forEach(item => html += `<li>${item}</li>`);
+    html += `</ul></div>`;
+  });
+  panel.innerHTML = html;
+  panels.appendChild(panel);
+});
+
+function switchTab(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  document.getElementById('nav-' + id).classList.add('active');
+}
+
+function toggleTheme() {
+  const body = document.body;
+  const btn = document.getElementById('themeBtn');
+  if (body.getAttribute('data-theme') === 'light') {
+    body.setAttribute('data-theme', 'dark');
+    btn.textContent = 'Light Mode';
+  } else {
+    body.setAttribute('data-theme', 'light');
+    btn.textContent = 'Dark Mode';
+  }
+}
+</script>
+</body>
+</html>
